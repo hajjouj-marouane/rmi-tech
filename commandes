@@ -1,0 +1,65 @@
+// Frontend
+npm install --save-dev karma-coverage@latest
+npx ng generate config karma
+
+npx ng test --code-coverage --watch=false
+
+
+Remove-Item -Recurse -Force .\coverage  
+
+Test-Path .\coverage\frontend\lcov.info
+
+
+
+// Backend 
+// le fichier backend/tests/SimpleTest.php :
+
+./vendor/bin/phpunit --coverage-clover coverage.xml
+
+cd ..
+sonar-scanner
+
+
+
+
+// Test d'intégration :
+
+
+php bin/console doctrine:database:create --env=test
+php bin/console doctrine:schema:create --env=test
+
+
+// Pour les lancer : 
+
+// Installer le package manquant
+composer require --dev symfony/browser-kit
+composer dump-autoload
+
+// Vérifier que c’est bien installé :
+composer show symfony/browser-kit
+
+// Lancer les tests d'intégrations
+php bin/phpunit
+.\vendor\bin\phpunit.\vendor\bin\phpunit --testdox
+
+
+
+// Pour lancer le projet 
+
+cd backend
+composer install
+
+php bin/console doctrine:database:create --env=test
+php bin/console doctrine:schema:create --env=test
+
+php -S localhost:8000 -t public
+
+// Pour le tester : 
+
+// Inserer la abse de donnée dans Xampp :  Get-Content ..\data\techbuy.sql | mysql -u root -h 127.0.0.1 -D techbuy
+
+//  Changer le frontend : api.service : 
+public API_URL = 'http://127.0.0.1:8000/';
+
+cd frontend
+ng serve
